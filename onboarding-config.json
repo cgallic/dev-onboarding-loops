@@ -1,0 +1,106 @@
+{
+  "ignoredDirectories": [
+    ".git",
+    ".github",
+    ".onboarding-runs",
+    "node_modules",
+    ".next",
+    "dist",
+    "build",
+    "coverage",
+    "vendor",
+    "__pycache__"
+  ],
+  "defaultCommandTimeoutSeconds": 60,
+  "expectedTools": [
+    {
+      "name": "git",
+      "required": true,
+      "description": "Version control command line client.",
+      "installHint": "Install Git for Windows or make sure git.exe is on PATH."
+    },
+    {
+      "name": "powershell",
+      "required": true,
+      "description": "Runs the zero-dependency onboarding scripts.",
+      "installHint": "Use Windows PowerShell or PowerShell Core."
+    }
+  ],
+  "expectedPaths": [
+    {
+      "path": "START_HERE.md",
+      "type": "file",
+      "required": true,
+      "description": "Single entry point for contributors.",
+      "remediation": "Add START_HERE.md."
+    },
+    {
+      "path": "AGENTS.md",
+      "type": "file",
+      "required": true,
+      "description": "Agent and contributor working contract.",
+      "remediation": "Add AGENTS.md."
+    },
+    {
+      "path": "README.md",
+      "type": "file",
+      "required": true,
+      "description": "Project overview.",
+      "remediation": "Add README.md."
+    },
+    {
+      "path": "docs",
+      "type": "directory",
+      "required": true,
+      "description": "Practice documentation.",
+      "remediation": "Add docs directory."
+    },
+    {
+      "path": "templates",
+      "type": "directory",
+      "required": true,
+      "description": "Reusable onboarding templates.",
+      "remediation": "Add templates directory."
+    },
+    {
+      "path": "scripts",
+      "type": "directory",
+      "required": true,
+      "description": "Local scripts.",
+      "remediation": "Add scripts directory."
+    },
+    {
+      "path": ".gitignore",
+      "type": "file",
+      "required": true,
+      "description": "Prevents generated local files from being committed.",
+      "remediation": "Add .gitignore."
+    }
+  ],
+  "expectedCommands": [
+    {
+      "name": "powershell-smoke",
+      "command": "powershell -NoProfile -Command Write-Output onboarding-doctor-shell-ok",
+      "workingDirectory": ".",
+      "required": true,
+      "timeoutSeconds": 45,
+      "remediation": "Ensure PowerShell can run local onboarding scripts."
+    }
+  ],
+  "packageJson": {
+    "enabled": true,
+    "required": false,
+    "maxFiles": 10,
+    "expectedScripts": []
+  },
+  "envExamples": {
+    "enabled": true,
+    "required": false,
+    "maxFiles": 10,
+    "names": [
+      ".env.example",
+      ".env.local.example",
+      "example.env"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+name: Onboarding Doctor
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  onboarding-doctor:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run onboarding doctor
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File .\scripts\doctor.ps1 -SkipCommandChecks
+
+      - name: Scan Markdown commands
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File .\scripts\markdown-command-scan.ps1
+
+      - name: Upload onboarding reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: onboarding-runs
+          path: .onboarding-runs/

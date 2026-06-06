@@ -1,0 +1,103 @@
+{
+  "ignoredDirectories": [
+    ".git",
+    ".onboarding-runs",
+    "node_modules",
+    ".next",
+    "dist",
+    "build",
+    "coverage",
+    "vendor",
+    "__pycache__"
+  ],
+  "defaultCommandTimeoutSeconds": 120,
+  "expectedTools": [
+    {
+      "name": "git",
+      "required": true,
+      "description": "Version control command line client.",
+      "installHint": "Install Git for Windows or make sure git.exe is on PATH."
+    },
+    {
+      "name": "node",
+      "required": false,
+      "description": "JavaScript runtime used by many web projects.",
+      "installHint": "Install Node.js if this repo has a JavaScript app."
+    },
+    {
+      "name": "npm",
+      "required": false,
+      "description": "Default Node package manager.",
+      "installHint": "Install Node.js or document the package manager this repo uses."
+    },
+    {
+      "name": "python",
+      "required": false,
+      "description": "Python runtime used by many automation scripts.",
+      "installHint": "Install Python or document why Python is not needed."
+    }
+  ],
+  "expectedPaths": [
+    {
+      "path": "START_HERE.md",
+      "type": "file",
+      "required": true,
+      "description": "Single entry point for new developers.",
+      "remediation": "Add START_HERE.md or point this check at the real entry document."
+    },
+    {
+      "path": "AGENTS.md",
+      "type": "file",
+      "required": false,
+      "description": "Agent and developer collaboration contract.",
+      "remediation": "Add AGENTS.md if agents work in this repo."
+    },
+    {
+      "path": "README.md",
+      "type": "file",
+      "required": false,
+      "description": "Public or project overview.",
+      "remediation": "Add README.md or document the canonical overview file."
+    },
+    {
+      "path": ".gitignore",
+      "type": "file",
+      "required": true,
+      "description": "Prevents secrets and generated files from being committed.",
+      "remediation": "Add .gitignore with generated files, local env files, and run outputs."
+    },
+    {
+      "path": "docs/onboarding",
+      "type": "directory",
+      "required": false,
+      "description": "Onboarding notes, handoffs, and friction logs live here.",
+      "remediation": "Create it if this repo uses onboarding loops."
+    }
+  ],
+  "expectedCommands": [
+    {
+      "name": "git-version",
+      "command": "git --version",
+      "workingDirectory": ".",
+      "required": true,
+      "timeoutSeconds": 30,
+      "remediation": "Install Git for Windows or make sure git.exe is on PATH."
+    }
+  ],
+  "packageJson": {
+    "enabled": true,
+    "required": false,
+    "maxFiles": 25,
+    "expectedScripts": []
+  },
+  "envExamples": {
+    "enabled": true,
+    "required": false,
+    "maxFiles": 25,
+    "names": [
+      ".env.example",
+      ".env.local.example",
+      "example.env"
+    ]
+  }
+}

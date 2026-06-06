@@ -1,0 +1,9 @@
+{
+  "name": "minimal-target",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node -e \"console.log('dev ok')\"",
+    "test": "node -e \"console.log('test ok')\""
+  }
+}
