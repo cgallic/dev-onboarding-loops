@@ -166,3 +166,8 @@ Avoid changes that require hosted ingestion, private transcript collection, opaq
 ## License
 
 MIT.
+
+
+---
+
+*Built and maintained by [Connor Gallic](https://pr.linkedin.com/in/cgallic) — connect on LinkedIn.*
